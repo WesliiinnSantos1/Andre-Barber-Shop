@@ -269,8 +269,9 @@ async function lookupBookings(event){
   if(!rows.length){results.innerHTML='<div class="empty">Nenhum agendamento encontrado com esses dados.</div>';setMessage("lookupMessage","Confira se o nome e o telefone são os mesmos informados no cadastro.");return;}
   setMessage("lookupMessage",`${rows.length} agendamento(s) encontrado(s).`,"success");
   results.innerHTML=rows.map(a=>{
-    const cancelled=a.status==="cancelled";
-    return `<article class="appointment"><div><h4>${escapeHTML(a.service)} · ${money(a.price)}</h4><p>${dateBR(a.date)} às ${String(a.time).slice(0,5)}</p><p>Cliente: ${escapeHTML(a.full_name)}</p><span class="status ${cancelled?"cancelled":""}">${cancelled?"Cancelado":a.status==="rescheduled"?"Remarcado":"Confirmado"}</span></div><div class="actions">${!cancelled?`<button class="btn secondary" data-edit="${a.id}">Alterar</button><button class="btn danger" data-cancel="${a.id}">Cancelar</button>`:""}</div></article>`;
+    const cancelled=a.status==="cancelled",completed=a.status==="completed";
+    const statusLabel=cancelled?"Cancelado":completed?"Realizado":a.status==="rescheduled"?"Remarcado":"Confirmado";
+    return `<article class="appointment"><div><h4>${escapeHTML(a.service)} · ${money(a.price)}</h4><p>${dateBR(a.date)} às ${String(a.time).slice(0,5)}</p><p>Cliente: ${escapeHTML(a.full_name)}</p><span class="status ${cancelled?"cancelled":completed?"completed":""}">${statusLabel}</span></div><div class="actions">${!cancelled&&!completed?`<button class="btn secondary" data-edit="${a.id}">Alterar</button><button class="btn danger" data-cancel="${a.id}">Cancelar</button>`:""}</div></article>`;
   }).join("");
   results.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>openReschedule(rows.find(a=>a.id===b.dataset.edit))));
   results.querySelectorAll("[data-cancel]").forEach(b=>b.addEventListener("click",()=>cancelBooking(b.dataset.cancel)));
