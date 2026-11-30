@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Painel administrativo | André Barber Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#0d0e0f;--panel:#17191a;--panel2:#202223;--gold:#c9a45c;--gold2:#e2c17c;--text:#f5f2eb;--muted:#aaa69d;--line:#343331;--green:#82c795;--red:#e58b81;--blue:#8db8db}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,rgba(201,164,92,.09),transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1200px,calc(100% - 32px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#101112;position:sticky;top:0;z-index:5}.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:19px}.brand strong{font:600 19px Oswald,sans-serif;letter-spacing:1.2px;display:block}.brand small{color:var(--gold);font-size:10px;letter-spacing:3px}.top-actions{display:flex;align-items:center;gap:12px}.muted{color:var(--muted)}.btn{border:1px solid var(--gold);background:var(--gold);color:#151515;font-weight:700;padding:10px 15px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{background:var(--gold2)}.btn.ghost{background:transparent;color:var(--gold)}.btn:disabled{opacity:.55;cursor:wait}
+main{padding:34px 0 60px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:700;text-transform:uppercase}h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;margin:0;line-height:1.1}h1{font-size:clamp(30px,5vw,42px);margin:8px 0}h2{font-size:25px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:26px}.intro p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.login-card{max-width:430px;margin:7vh auto;background:var(--panel);border:1px solid #51442e;border-radius:8px;padding:30px;box-shadow:0 18px 60px #0005}.login-card .brand{margin-bottom:28px}.login-card h1{font-size:30px}.field{margin:18px 0}.field label{display:block;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:7px;color:#d8d1c4}.field input,.field select,.filters input,.filters select{width:100%;background:#101213;color:var(--text);border:1px solid #3a3b39;border-radius:4px;padding:12px;outline:none}.field input:focus,.filters input:focus,.filters select:focus{border-color:var(--gold)}.login-card .btn{width:100%;padding:13px}.message{font-size:13px;min-height:20px;margin-top:12px;color:var(--muted)}.message.error{color:var(--red)}.message.success{color:var(--green)}
+.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.stat{background:linear-gradient(145deg,#1b1c1c,#151617);border:1px solid var(--line);border-radius:7px;padding:19px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-head i{color:var(--gold);font-size:17px}.stat strong{font:600 30px Oswald,sans-serif;display:block;margin-top:10px}.stat small{color:var(--muted);font-size:11px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}.panel-head{padding:19px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.filters{padding:16px 20px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;border-bottom:1px solid var(--line)}.filters input,.filters select{font-size:13px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:790px}th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #2b2c2b;font-size:13px}th{font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;background:#141516}td{color:#e9e5dc}tbody tr:hover{background:#1d1f1f}.client strong{display:block}.client small{color:var(--muted)}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:700;letter-spacing:.5px;background:#2d352f;color:var(--green)}.pill.cancelled{background:#3b2927;color:var(--red)}.pill.rescheduled{background:#332f24;color:var(--gold2)}.empty{padding:32px;text-align:center;color:var(--muted);font-size:14px}.foot{padding:14px 20px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px}.notice{border:1px solid #57492f;background:#211e17;color:#d7c59f;padding:13px 15px;border-radius:5px;font-size:12px;margin:18px 0}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters input:first-child{grid-column:1/-1}.intro{align-items:start;flex-direction:column}.top{padding:12px 0}.top-actions .muted{display:none}}
+@media(max-width:430px){.wrap{width:calc(100% - 22px)}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:25px}.filters{grid-template-columns:1fr}.filters input:first-child{grid-column:auto}.login-card{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="./index.html" style="text-decoration:none;color:inherit"><span class="brand-mark"><i class="fa-solid fa-scissors"></i></span><span><strong>ANDRÉ BARBER SHOP</strong><small>PAINEL ADMINISTRATIVO</small></span></a>
+  <div class="top-actions"><span class="muted" id="adminEmail"></span><button class="btn ghost hidden" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button></div>
+</div></header>
+<main class="wrap">
+  <section id="loginView" class="login-card">
+    <div class="brand"><span class="brand-mark"><i class="fa-solid fa-lock"></i></span><span><strong>ÁREA RESTRITA</strong><small>ACESSO DO ADMINISTRADOR</small></span></div>
+    <div class="eyebrow">Bem-vindo de volta</div><h1>Entrar no painel</h1><p class="muted" style="font-size:13px">Use o e-mail e a senha autorizados da barbearia.</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">E-MAIL</label><input id="email" type="email" autocomplete="username" required placeholder="admin@exemplo.com"></div>
+      <div class="field"><label for="password">SENHA</label><input id="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></div>
+      <button class="btn" id="loginBtn" type="submit"><i class="fa-solid fa-arrow-right-to-bracket"></i> Entrar</button>
+      <div class="message" id="loginMessage" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="dashboardView" class="hidden">
+    <div class="intro"><div><div class="eyebrow">Visão geral da barbearia</div><h1>Dashboard</h1><p>Acompanhe os agendamentos em um só lugar.</p></div><button class="btn ghost" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Atualizar</button></div>
+    <div class="notice"><i class="fa-solid fa-shield-halved"></i> Área administrativa protegida. Os dados são carregados por uma função que exige usuário autorizado.</div>
+    <div class="stats">
+      <article class="stat"><div class="stat-head">Agendamentos de hoje <i class="fa-regular fa-calendar-check"></i></div><strong id="todayCount">—</strong><small>Confirmados ou remarcados</small></article>
+      <article class="stat"><div class="stat-head">Próximos agendamentos <i class="fa-regular fa-clock"></i></div><strong id="upcomingCount">—</strong><small>A partir de agora</small></article>
+      <article class="stat"><div class="stat-head">Confirmados / remarcados <i class="fa-solid fa-check"></i></div><strong id="activeCount">—</strong><small>Reservas ativas no total</small></article>
+      <article class="stat"><div class="stat-head">Cancelados <i class="fa-solid fa-ban"></i></div><strong id="cancelledCount">—</strong><small>Histórico de cancelamentos</small></article>
+    </div>
+    <section class="panel">
+      <div class="panel-head"><h2>Agenda de clientes</h2><span class="muted" id="resultCount" style="font-size:12px"></span></div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Buscar cliente, telefone ou serviço">
+        <input id="dateFilter" type="date" aria-label="Filtrar por data">
+        <select id="statusFilter" aria-label="Filtrar por status"><option value="all">Todos os status</option><option value="confirmed">Confirmados</option><option value="rescheduled">Remarcados</option><option value="cancelled">Cancelados</option></select>
+        <button class="btn ghost" id="clearFilters">Limpar</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Horário</th><th>Valor</th><th>Status</th></tr></thead><tbody id="appointmentsBody"><tr><td colspan="6" class="empty">Carregando agenda...</td></tr></tbody></table></div>
+      <div class="foot"><span id="lastUpdated">Aguardando dados</span><span>André Barber Shop · Gestão</span></div>
+    </section>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Mesma Project URL e chave publishable/anon usadas no site público.
+   Nunca coloque a service_role key no navegador. */
+const SUPABASE_URL = "https://zsxqwppmpzectfehwxrj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Lwls6A0j7U11SZlxXO40KA_Pzr92iVP";
+const $ = id => document.getElementById(id);
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const money = v => Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const dateBR = v => {if(!v)return "—";const [y,m,d]=String(v).slice(0,10).split("-");return d+"/"+m+"/"+y;};
+const escapeHTML = v => String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db=null, allAppointments=[];
+function message(text,type=""){const el=$("loginMessage");el.textContent=text;el.className="message "+type;}
+function setBusy(btn,busy,label){btn.disabled=busy;btn.innerHTML=busy?'<i class="fa-solid fa-spinner fa-spin"></i> Aguarde...':label;}
+function active(a){return a.status==="confirmed"||a.status==="rescheduled";}
+function localNowTime(){return new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",hour12:false});}
+function showLogin(){ $("loginView").classList.remove("hidden");$("dashboardView").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("adminEmail").textContent=""; }
+function showDashboard(user){ $("loginView").classList.add("hidden");$("dashboardView").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("adminEmail").textContent=user.email||"Administrador"; }
+async function loadAppointments(){
+  $("appointmentsBody").innerHTML='<tr><td colspan="6" class="empty">Carregando agendamentos...</td></tr>';
+  const {data,error}=await db.rpc("admin_list_appointments");
+  if(error){console.error(error);$("appointmentsBody").innerHTML='<tr><td colspan="6" class="empty">Não foi possível carregar a agenda. Confira se o SQL de configuração administrativa foi executado e se sua conta recebeu a permissão de administrador.</td></tr>';return;}
+  allAppointments=data||[];render();
+  $("lastUpdated").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+function render(){
+  const today=todayISO(),now=localNowTime();
+  const activeRows=allAppointments.filter(active);
+  $("todayCount").textContent=activeRows.filter(a=>a.date===today).length;
+  $("upcomingCount").textContent=activeRows.filter(a=>a.date>today||(a.date===today&&String(a.time).slice(0,5)>=now)).length;
+  $("activeCount").textContent=activeRows.length;
+  $("cancelledCount").textContent=allAppointments.filter(a=>a.status==="cancelled").length;
+  const q=$("searchInput").value.trim().toLocaleLowerCase("pt-BR"),date=$("dateFilter").value,status=$("statusFilter").value;
+  const rows=allAppointments.filter(a=>{
+    const hay=[a.full_name,a.phone,a.service].join(" ").toLocaleLowerCase("pt-BR");
+    return (!q||hay.includes(q))&&(!date||a.date===date)&&(status==="all"||a.status===status);
+  }).sort((a,b)=>(a.date+" "+a.time).localeCompare(b.date+" "+b.time));
+  $("resultCount").textContent=rows.length+" de "+allAppointments.length;
+  if(!rows.length){$("appointmentsBody").innerHTML='<tr><td colspan="6" class="empty">Nenhum agendamento encontrado para esses filtros.</td></tr>';return;}
+  $("appointmentsBody").innerHTML=rows.map(a=>{
+    const statusLabel=a.status==="cancelled"?"Cancelado":a.status==="rescheduled"?"Remarcado":"Confirmado";
+    return '<tr><td class="client"><strong>'+escapeHTML(a.full_name)+'</strong><small>'+escapeHTML(a.phone)+'</small></td><td>'+escapeHTML(a.service)+'</td><td>'+dateBR(a.date)+'</td><td>'+escapeHTML(String(a.time).slice(0,5))+'</td><td>'+money(a.price)+'</td><td><span class="pill '+(a.status==="cancelled"?"cancelled":a.status==="rescheduled"?"rescheduled":"")+'">'+statusLabel+'</span></td></tr>';
+  }).join("");
+}
+async function signIn(event){
+  event.preventDefault();message("");
+  const btn=$("loginBtn");setBusy(btn,true);
+  const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  setBusy(btn,false,'<i class="fa-solid fa-arrow-right-to-bracket"></i> Entrar');
+  if(error){message("Não foi possível entrar. Confira o e-mail e a senha.","error");return;}
+  await enterIfAuthorized(data.user);
+}
+async function enterIfAuthorized(user){
+  if(!user){showLogin();return;}
+  const role=user.app_metadata?.role;
+  if(role!=="admin"){await db.auth.signOut();showLogin();message("Esta conta não está autorizada para acessar o painel. Solicite a liberação ao administrador.","error");return;}
+  showDashboard(user);await loadAppointments();
+}
+async function init(){
+  if(!window.supabase){message("Não foi possível carregar o serviço de autenticação.","error");return;}
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  $("loginForm").addEventListener("submit",signIn);
+  $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();allAppointments=[];showLogin();message("Você saiu do painel.","success");});
+  $("refreshBtn").addEventListener("click",loadAppointments);
+  ["searchInput","dateFilter","statusFilter"].forEach(id=>$(id).addEventListener(id==="searchInput"?"input":"change",render));
+  $("clearFilters").addEventListener("click",()=>{$("searchInput").value="";$("dateFilter").value="";$("statusFilter").value="all";render();});
+  const {data:{session}}=await db.auth.getSession();
+  if(session?.user)await enterIfAuthorized(session.user);
+  db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")showLogin();});
+}
+init();
+</script>
+</body>
+</html>
