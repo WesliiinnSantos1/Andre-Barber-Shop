@@ -29,6 +29,7 @@
     .hero{min-height:590px;display:grid;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 48%,rgba(201,164,92,.13),transparent 42%),linear-gradient(110deg,#0d0e0f 48%,#171716)}
     .hero:after{content:"";position:absolute;right:-100px;top:30px;width:540px;height:540px;border:1px solid rgba(201,164,92,.18);border-radius:50%;box-shadow:0 0 0 45px rgba(201,164,92,.025),0 0 0 90px rgba(201,164,92,.02)}
     .hero-content{position:relative;z-index:1;max-width:650px;padding:90px 0}
+    .hero-logo{display:block;width:138px;height:138px;object-fit:contain;margin:0 0 22px;filter:drop-shadow(0 8px 22px rgba(201,164,92,.18))}
     .eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700}
     h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.08;margin:0}
     h1{font-size:clamp(54px,8vw,92px);letter-spacing:1px;margin:18px 0}
@@ -55,7 +56,7 @@
     .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{padding:9px 12px;font-size:12px}
     .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-art{min-height:300px;border:1px solid #4a402d;background:radial-gradient(circle at center,rgba(201,164,92,.15),transparent 65%),#17191a;display:grid;place-items:center;color:var(--gold);font-size:100px}
     .about-copy h2{font-size:42px;margin:12px 0 18px}.about-copy p{color:var(--muted)}
-    footer{border-top:1px solid #292929;padding:28px 0;color:#858178;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    footer{border-top:1px solid #292929;padding:28px 0;color:#858178;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}.footer-brand{display:flex;align-items:center;gap:12px}.footer-brand img{width:54px;height:54px;object-fit:contain}.footer-brand strong{display:block;color:var(--text);font:600 16px Oswald,sans-serif;letter-spacing:1px}.footer-brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px}
     .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:30;width:56px;height:56px;border-radius:50%;background:#1fae62;color:white;display:grid;place-items:center;font-size:27px;box-shadow:0 8px 24px #0008}
     .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:none;place-items:center;padding:20px}.modal-backdrop.open{display:grid}
     .modal{width:min(440px,100%);background:#191b1c;border:1px solid var(--gold);border-radius:7px;padding:25px}.modal h3{font-size:24px;margin-bottom:15px}.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
@@ -80,6 +81,7 @@
 <main>
   <section class="hero" id="inicio">
     <div class="container"><div class="hero-content">
+      <img class="hero-logo" src="assets/logo.png" alt="Logo André Barber Shop">
       <div class="eyebrow">Precisão em cada detalhe</div>
       <h1>ANDRÉ<br><span>BARBER SHOP</span></h1>
       <p>Seu estilo merece cuidado, técnica e personalidade. Escolha seu serviço e reserve seu horário em poucos passos.</p>
@@ -148,7 +150,7 @@
   </section>
 </main>
 
-<footer><div class="container footer-row"><span>© <span id="year"></span> André Barber Shop. Todos os direitos reservados.</span><span>Agendamentos pelo site ou WhatsApp · (84) 98295-6568</span></div></footer>
+<footer><div class="container footer-row"><div class="footer-brand"><img src="assets/logo.png" alt="Logo André Barber Shop"><span><strong>ANDRÉ BARBER SHOP</strong><small>ESTILO E IDENTIDADE</small></span></div><span>© <span id="year"></span> André Barber Shop. Todos os direitos reservados.</span><span>Agendamentos pelo site ou WhatsApp · (84) 98295-6568</span></div></footer>
 <a class="whatsapp-float" href="https://wa.me/5584982956568" target="_blank" rel="noopener" aria-label="Falar com a barbearia pelo WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
 <div class="modal-backdrop" id="rescheduleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
