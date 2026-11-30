@@ -13,6 +13,13 @@
   <style>
     :root{--bg:#0d0e0f;--panel:#17191a;--panel2:#202223;--gold:#c9a45c;--gold2:#e2c17c;--text:#f5f2eb;--muted:#aaa69d;--line:#343331;--red:#d76a61;--green:#7ab88c}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}
+    /* Marca-d'água da logo em padrão de papel de parede, preservando o fundo escuro. */
+    body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.13;
+      background-image:url("assets/logo.png");background-repeat:repeat;background-size:190px 190px;
+      background-position:18px 18px;mix-blend-mode:multiply}
+    header,main,footer,.whatsapp-float,.modal-backdrop{position:relative;z-index:2}
+    header{z-index:20}.whatsapp-float{z-index:30}.modal-backdrop{z-index:50}
+
     a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
     .container{width:min(1120px,calc(100% - 40px));margin:auto}
     header{position:sticky;top:0;z-index:20;background:rgba(13,14,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid #292929}
