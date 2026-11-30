@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="André Barber Shop — estilo, precisão e cuidado. Agende seu horário online.">
+  <title>André Barber Shop | Agendamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--bg:#0d0e0f;--panel:#17191a;--panel2:#202223;--gold:#c9a45c;--gold2:#e2c17c;--text:#f5f2eb;--muted:#aaa69d;--line:#343331;--red:#d76a61;--green:#7ab88c}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(13,14,15,.94);backdrop-filter:blur(14px);border-bottom:1px solid #292929}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:Oswald,sans-serif;font-size:20px;letter-spacing:1.4px}
+    .brand img{width:48px;height:48px;object-fit:contain;border-radius:50%;display:none}
+    .brand-mark{width:45px;height:45px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px}
+    .brand small{display:block;color:var(--gold);font:10px "DM Sans";letter-spacing:3px}
+    nav{display:flex;gap:25px;color:#d2cec5;font-size:13px}
+    nav a:hover{color:var(--gold2)}.nav-cta,.btn{border:0;background:var(--gold);color:#151515;font-weight:700;padding:13px 20px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+    .btn.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+    .btn.danger{background:#512925;color:#ffe3df}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .hero{min-height:590px;display:grid;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 48%,rgba(201,164,92,.13),transparent 42%),linear-gradient(110deg,#0d0e0f 48%,#171716)}
+    .hero:after{content:"";position:absolute;right:-100px;top:30px;width:540px;height:540px;border:1px solid rgba(201,164,92,.18);border-radius:50%;box-shadow:0 0 0 45px rgba(201,164,92,.025),0 0 0 90px rgba(201,164,92,.02)}
+    .hero-content{position:relative;z-index:1;max-width:650px;padding:90px 0}
+    .eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700}
+    h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.08;margin:0}
+    h1{font-size:clamp(54px,8vw,92px);letter-spacing:1px;margin:18px 0}
+    h1 span{color:var(--gold)}.hero p{color:#bdb8ad;max-width:480px;font-size:16px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{margin-top:38px;color:#89857d;font-size:12px;letter-spacing:1px}
+    section{padding:86px 0}.section-head{text-align:center;margin-bottom:42px}.section-head h2{font-size:clamp(34px,5vw,48px);margin:10px 0}.section-head p{color:var(--muted);margin:0}
+    .services{background:#121415}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service-card{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:6px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+    .service-card:hover{border-color:var(--gold);transform:translateY(-3px)}.service-card h3{font-size:20px;letter-spacing:.5px}.service-card .price{color:var(--gold2);font-size:22px;font-weight:700;margin-top:17px}
+    .booking-wrap{display:grid;grid-template-columns:1fr .8fr;gap:30px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:30px}
+    .panel h3{font-size:26px;margin-bottom:22px}.field{margin-bottom:17px}.field label{display:block;color:#d7d1c5;font-size:12px;font-weight:700;margin-bottom:7px;letter-spacing:.5px}
+    .field input,.field select{width:100%;background:#101213;border:1px solid #3a3b39;border-radius:4px;padding:13px 14px;color:var(--text);outline:none}
+    .field input:focus,.field select:focus{border-color:var(--gold)}.field small{color:var(--muted);font-size:11px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}
+    .slot{padding:10px 5px;border:1px solid #48443b;background:#101213;color:var(--text);border-radius:4px;font-size:13px}
+    .slot:hover:not(:disabled),.slot.selected{border-color:var(--gold);background:rgba(201,164,92,.15);color:var(--gold2)}
+    .slot:disabled{opacity:.28;text-decoration:line-through;cursor:not-allowed}
+    .availability-note{font-size:12px;color:var(--muted);margin:10px 0 18px}.form-message{margin-top:14px;font-size:13px;min-height:20px}.form-message.error{color:#ff9a91}.form-message.success{color:#8dd4a0}
+    .side-info{background:linear-gradient(145deg,#211f1a,#17191a);border:1px solid #4a402d;padding:30px;border-radius:7px}
+    .side-info .big-icon{font-size:32px;color:var(--gold);margin-bottom:16px}.side-info h3{font-size:25px;margin-bottom:12px}.side-info p,.side-info li{color:var(--muted);font-size:14px}.side-info ul{padding-left:18px}
+    .manage{background:#121415}.lookup-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.results{margin-top:25px;display:grid;gap:12px}
+    .appointment{border:1px solid var(--line);background:#101213;border-radius:5px;padding:20px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .appointment h4{margin:0 0 5px;font-size:16px}.appointment p{margin:3px 0;color:var(--muted);font-size:13px}.status{display:inline-block;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700}.status.cancelled{color:#e58b81}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{padding:9px 12px;font-size:12px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-art{min-height:300px;border:1px solid #4a402d;background:radial-gradient(circle at center,rgba(201,164,92,.15),transparent 65%),#17191a;display:grid;place-items:center;color:var(--gold);font-size:100px}
+    .about-copy h2{font-size:42px;margin:12px 0 18px}.about-copy p{color:var(--muted)}
+    footer{border-top:1px solid #292929;padding:28px 0;color:#858178;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:30;width:56px;height:56px;border-radius:50%;background:#1fae62;color:white;display:grid;place-items:center;font-size:27px;box-shadow:0 8px 24px #0008}
+    .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:none;place-items:center;padding:20px}.modal-backdrop.open{display:grid}
+    .modal{width:min(440px,100%);background:#191b1c;border:1px solid var(--gold);border-radius:7px;padding:25px}.modal h3{font-size:24px;margin-bottom:15px}.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+    .empty{color:var(--muted);font-size:14px;padding:18px;border:1px dashed #49443a;border-radius:5px}
+    @media(max-width:800px){nav{display:none}.booking-wrap,.about-grid{grid-template-columns:1fr}.service-grid{grid-template-columns:repeat(2,1fr)}.hero{min-height:510px}.hero:after{right:-290px;opacity:.6}.lookup-form{grid-template-columns:1fr 1fr}.lookup-form button{grid-column:1/-1}}
+    @media(max-width:520px){.container{width:min(100% - 28px,1120px)}.nav{height:68px}.brand{font-size:17px}.nav-cta{padding:10px 12px;font-size:12px}.hero-content{padding:75px 0}.hero p{font-size:14px}section{padding:65px 0}.service-grid{grid-template-columns:1fr}.panel,.side-info{padding:21px}.form-grid{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.lookup-form{grid-template-columns:1fr}.lookup-form button{grid-column:auto}.appointment{align-items:flex-start;flex-direction:column}.about-art{min-height:220px}.about-copy h2{font-size:34px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#inicio">
+      <img id="brandLogo" src="assets/logo.png" alt="Logo André Barber Shop">
+      <span class="brand-mark" id="brandFallback"><i class="fa-solid fa-scissors"></i></span>
+      <span>ANDRÉ <small>BARBER SHOP</small></span>
+    </a>
+    <nav><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#meus-agendamentos">Meus agendamentos</a><a href="#sobre">Sobre</a></nav>
+    <a class="nav-cta" href="#agendar">Agendar agora <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container"><div class="hero-content">
+      <div class="eyebrow">Precisão em cada detalhe</div>
+      <h1>ANDRÉ<br><span>BARBER SHOP</span></h1>
+      <p>Seu estilo merece cuidado, técnica e personalidade. Escolha seu serviço e reserve seu horário em poucos passos.</p>
+      <div class="hero-actions"><a class="btn" href="#agendar">Agendar meu horário <i class="fa-regular fa-calendar-check"></i></a><a class="btn secondary" href="#servicos">Ver serviços</a></div>
+      <div class="hero-note"><i class="fa-regular fa-clock"></i> SEG — SÁB · AGENDAMENTO ONLINE</div>
+    </div></div>
+  </section>
+
+  <section class="services" id="servicos">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">O que oferecemos</div><h2>Serviços & valores</h2><p>Escolha o cuidado ideal para você.</p></div>
+      <div class="service-grid" id="serviceCards"></div>
+    </div>
+  </section>
+
+  <section id="agendar">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Reserve seu momento</div><h2>Agende seu horário</h2><p>Preencha seus dados, escolha o serviço e veja os horários livres.</p></div>
+      <div class="booking-wrap">
+        <div class="panel">
+          <h3><i class="fa-regular fa-calendar-plus" style="color:var(--gold)"></i> Novo agendamento</h3>
+          <form id="bookingForm">
+            <div class="field"><label for="fullName">NOME E SOBRENOME</label><input id="fullName" name="fullName" autocomplete="name" placeholder="Ex.: João Silva" required minlength="5"></div>
+            <div class="field"><label for="phone">TELEFONE / WHATSAPP</label><input id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(84) 99999-9999" required></div>
+            <div class="field"><label for="service">SERVIÇO</label><select id="service" required><option value="">Selecione um serviço</option></select></div>
+            <div class="form-grid">
+              <div class="field"><label for="bookingDate">DATA</label><input type="date" id="bookingDate" required></div>
+              <div class="field"><label>VALOR</label><input id="priceDisplay" value="Selecione o serviço" readonly></div>
+            </div>
+            <div class="field"><label>HORÁRIO DISPONÍVEL</label><div class="slots" id="slots"><div class="empty">Escolha uma data para consultar os horários.</div></div><div class="availability-note">Horários de hora em hora, das 08h às 20h. Horários ocupados ficam indisponíveis.</div></div>
+            <button class="btn" id="submitBooking" type="submit" style="width:100%">Confirmar agendamento <i class="fa-solid fa-check"></i></button>
+            <div class="form-message" id="bookingMessage" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <aside class="side-info">
+          <div class="big-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Seu próximo corte começa aqui.</h3>
+          <p>Agende online com praticidade. Depois de salvar sua reserva, você poderá abrir o WhatsApp da barbearia com os dados já preenchidos.</p>
+          <ul><li>Escolha entre os serviços disponíveis</li><li>Consulte horários livres em tempo real</li><li>Consulte, remarque ou cancele sua reserva</li></ul>
+          <p><strong style="color:var(--gold2)">WhatsApp:</strong> (84) 98295-6568</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="manage" id="meus-agendamentos">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Acompanhe sua reserva</div><h2>Meus agendamentos</h2><p>Informe o mesmo nome e telefone usados no cadastro.</p></div>
+      <div class="panel">
+        <form id="lookupForm" class="lookup-form">
+          <div class="field" style="margin:0"><label for="lookupName">NOME E SOBRENOME</label><input id="lookupName" required placeholder="Nome cadastrado"></div>
+          <div class="field" style="margin:0"><label for="lookupPhone">TELEFONE / WHATSAPP</label><input id="lookupPhone" required inputmode="tel" placeholder="(84) 99999-9999"></div>
+          <button class="btn" type="submit" id="lookupButton">Consultar</button>
+        </form>
+        <div class="form-message" id="lookupMessage" role="status" aria-live="polite"></div>
+        <div class="results" id="appointmentResults"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="container about-grid">
+      <div class="about-art"><i class="fa-solid fa-scissors"></i></div>
+      <div class="about-copy"><div class="eyebrow">André Barber Shop</div><h2>Estilo é identidade.</h2><p>Um espaço dedicado ao cuidado pessoal, com atenção aos detalhes e compromisso com o seu estilo. Escolha seu serviço e agende seu horário de forma simples e prática.</p><a class="btn secondary" href="#agendar">Agendar agora</a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="container footer-row"><span>© <span id="year"></span> André Barber Shop. Todos os direitos reservados.</span><span>Agendamentos pelo site ou WhatsApp · (84) 98295-6568</span></div></footer>
+<a class="whatsapp-float" href="https://wa.me/5584982956568" target="_blank" rel="noopener" aria-label="Falar com a barbearia pelo WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<div class="modal-backdrop" id="rescheduleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Alterar agendamento</h3>
+    <p style="color:var(--muted);font-size:13px">Escolha uma nova data e um horário disponível.</p>
+    <div class="field"><label for="newDate">NOVA DATA</label><input type="date" id="newDate"></div>
+    <div class="field"><label for="newTime">NOVO HORÁRIO</label><select id="newTime"><option value="">Selecione uma data primeiro</option></select></div>
+    <div class="form-message" id="rescheduleMessage"></div>
+    <div class="modal-actions"><button class="btn secondary" type="button" id="closeModal">Voltar</button><button class="btn" type="button" id="saveReschedule">Salvar alteração</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* 1) Cole abaixo a Project URL e a chave anon/public do Supabase.
+   NUNCA use a chave service_role neste arquivo público. */
+const SUPABASE_URL = "https://zsxqwppmpzectfehwxrj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Lwls6A0j7U11SZlxXO40KA_Pzr92iVP";
+const WHATSAPP_NUMBER = "5584982956568";
+
+const SERVICES = [
+  {name:"Corte Navalhado",price:35},
+  {name:"Corte Social",price:25},
+  {name:"Corte na Máquina",price:30},
+  {name:"Sobrancelha",price:10},
+  {name:"Barba",price:15},
+  {name:"Corte Navalhado + Barba + Sobrancelha",price:55},
+  {name:"Barba + Sobrancelha",price:25}
+];
+const TIMES = Array.from({length:13},(_,i)=>String(i+8).padStart(2,"0")+":00");
+let db = null;
+let selectedTime = "";
+let currentLookup = {name:"",phone:""};
+let editingAppointment = null;
+
+const $ = id => document.getElementById(id);
+const money = value => Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const digits = value => String(value||"").replace(/\D/g,"");
+const normalizeName = value => String(value||"").trim().replace(/\s+/g," ");
+const dateBR = value => { const [y,m,d]=value.split("-"); return `${d}/${m}/${y}`; };
+const todayISO = () => { const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
+const configured = () => SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length>20 && !SUPABASE_URL.includes("COLE_AQUI") && !SUPABASE_ANON_KEY.includes("COLE_AQUI");
+function setMessage(id,msg,type=""){ const el=$(id); el.textContent=msg; el.className="form-message "+type; }
+function setBusy(button,busy,label){ button.disabled=busy; if(busy) button.dataset.original=button.textContent; button.textContent=busy?"Aguarde...":(label||button.dataset.original||"Enviar"); }
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function init(){
+  $("year").textContent=new Date().getFullYear();
+  $("bookingDate").min=todayISO(); $("newDate").min=todayISO();
+  $("service").innerHTML='<option value="">Selecione um serviço</option>'+SERVICES.map(s=>`<option value="${escapeHTML(s.name)}">${escapeHTML(s.name)} — ${money(s.price)}</option>`).join("");
+  $("serviceCards").innerHTML=SERVICES.map(s=>`<article class="service-card"><h3>${escapeHTML(s.name)}</h3><div class="price">${money(s.price)}</div></article>`).join("");
+  $("service").addEventListener("change",()=>{const s=SERVICES.find(x=>x.name===$("service").value);$("priceDisplay").value=s?money(s.price):"Selecione o serviço";});
+  $("bookingDate").addEventListener("change",loadSlots);
+  $("bookingForm").addEventListener("submit",createBooking);
+  $("lookupForm").addEventListener("submit",lookupBookings);
+  $("newDate").addEventListener("change",loadRescheduleSlots);
+  $("closeModal").addEventListener("click",closeReschedule);
+  $("saveReschedule").addEventListener("click",saveReschedule);
+  $("brandLogo").addEventListener("load",()=>{$("brandLogo").style.display="block";$("brandFallback").style.display="none";});
+  $("brandLogo").addEventListener("error",()=>{$("brandLogo").style.display="none";});
+  if(configured() && window.supabase){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}
+  else {setMessage("bookingMessage","Configure a URL e a chave anon do Supabase no início do JavaScript para ativar os agendamentos.","error");}
+}
+async function loadSlots(){
+  selectedTime=""; const date=$("bookingDate").value; const holder=$("slots");
+  if(!date){holder.innerHTML='<div class="empty">Escolha uma data para consultar os horários.</div>';return;}
+  if(date<todayISO()){holder.innerHTML='<div class="empty">Escolha uma data a partir de hoje.</div>';return;}
+  if(!db){holder.innerHTML='<div class="empty">Conecte o Supabase para consultar a disponibilidade.</div>';return;}
+  holder.innerHTML='<div class="empty">Consultando horários...</div>';
+  const {data,error}=await db.rpc("get_occupied_times",{p_date:date});
+  if(error){holder.innerHTML='<div class="empty">Não foi possível consultar os horários. Verifique a configuração do Supabase.</div>';console.error(error);return;}
+  const occupied=(data||[]).map(row=>String(row.time_value).slice(0,5));
+  const isToday=date===todayISO();
+  holder.innerHTML=TIMES.map(t=>{
+    const past=isToday && t<=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",hour12:false});
+    const off=occupied.includes(t)||past;
+    return `<button type="button" class="slot" data-time="${t}" ${off?"disabled":""} title="${off?(occupied.includes(t)?"Horário ocupado":"Horário já passou"):"Disponível"}">${t}</button>`;
+  }).join("");
+  holder.querySelectorAll(".slot:not(:disabled)").forEach(b=>b.addEventListener("click",()=>{
+    holder.querySelectorAll(".slot").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");selectedTime=b.dataset.time;
+  }));
+}
+async function createBooking(event){
+  event.preventDefault(); if(!db){setMessage("bookingMessage","O sistema ainda não está conectado ao Supabase.","error");return;}
+  const full_name=normalizeName($("fullName").value),phone=digits($("phone").value),service=$("service").value,date=$("bookingDate").value,time=selectedTime;
+  if(full_name.split(" ").filter(Boolean).length<2){setMessage("bookingMessage","Informe nome e sobrenome.","error");return;}
+  if(phone.length<10||phone.length>13){setMessage("bookingMessage","Informe um telefone válido com DDD.","error");return;}
+  if(!service||!date||!time){setMessage("bookingMessage","Preencha os dados e selecione um horário disponível.","error");return;}
+  const btn=$("submitBooking");setBusy(btn,true);
+  const {data,error}=await db.rpc("create_appointment",{p_full_name:full_name,p_phone:phone,p_service:service,p_date:date,p_time:time});
+  setBusy(btn,false,"Confirmar agendamento");
+  if(error){console.error(error);setMessage("bookingMessage",error.code==="23505"?"Esse horário acabou de ser reservado. Escolha outro.":"Não foi possível concluir. Confira os dados e tente novamente.","error");await loadSlots();return;}
+  const appointment=Array.isArray(data)?data[0]:data;
+  setMessage("bookingMessage","Agendamento salvo com sucesso! Abrindo o WhatsApp...","success");
+  const message=`Olá, André! Fiz um agendamento pelo site da André Barber Shop.\n\nNome: ${full_name}\nTelefone: ${phone}\nServiço: ${service}\nValor: ${money(SERVICES.find(s=>s.name===service).price)}\nData: ${dateBR(date)}\nHorário: ${time}\n\nID do agendamento: ${appointment?.id||"registrado"}`;
+  $("bookingForm").reset();$("priceDisplay").value="Selecione o serviço";selectedTime="";$("slots").innerHTML='<div class="empty">Escolha uma data para consultar os horários.</div>';
+  window.location.href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+async function lookupBookings(event){
+  event.preventDefault();if(!db){setMessage("lookupMessage","O sistema ainda não está conectado ao Supabase.","error");return;}
+  const name=normalizeName($("lookupName").value),phone=digits($("lookupPhone").value);
+  if(name.split(" ").length<2||phone.length<10){setMessage("lookupMessage","Informe nome completo e telefone válido.","error");return;}
+  currentLookup={name,phone};setBusy($("lookupButton"),true);
+  const {data,error}=await db.rpc("lookup_appointments",{p_full_name:name,p_phone:phone});
+  setBusy($("lookupButton"),false,"Consultar");
+  if(error){console.error(error);setMessage("lookupMessage","Não foi possível consultar. Tente novamente.","error");return;}
+  const rows=data||[];const results=$("appointmentResults");
+  if(!rows.length){results.innerHTML='<div class="empty">Nenhum agendamento encontrado com esses dados.</div>';setMessage("lookupMessage","Confira se o nome e o telefone são os mesmos informados no cadastro.");return;}
+  setMessage("lookupMessage",`${rows.length} agendamento(s) encontrado(s).`,"success");
+  results.innerHTML=rows.map(a=>{
+    const cancelled=a.status==="cancelled";
+    return `<article class="appointment"><div><h4>${escapeHTML(a.service)} · ${money(a.price)}</h4><p>${dateBR(a.date)} às ${String(a.time).slice(0,5)}</p><p>Cliente: ${escapeHTML(a.full_name)}</p><span class="status ${cancelled?"cancelled":""}">${cancelled?"Cancelado":a.status==="rescheduled"?"Remarcado":"Confirmado"}</span></div><div class="actions">${!cancelled?`<button class="btn secondary" data-edit="${a.id}">Alterar</button><button class="btn danger" data-cancel="${a.id}">Cancelar</button>`:""}</div></article>`;
+  }).join("");
+  results.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>openReschedule(rows.find(a=>a.id===b.dataset.edit))));
+  results.querySelectorAll("[data-cancel]").forEach(b=>b.addEventListener("click",()=>cancelBooking(b.dataset.cancel)));
+}
+async function cancelBooking(id){
+  if(!confirm("Deseja realmente cancelar este agendamento?"))return;
+  const {error}=await db.rpc("cancel_appointment",{p_id:id,p_full_name:currentLookup.name,p_phone:currentLookup.phone});
+  if(error){console.error(error);setMessage("lookupMessage","Não foi possível cancelar. Atualize a página e tente novamente.","error");return;}
+  setMessage("lookupMessage","Agendamento cancelado. O horário foi liberado.","success");$("lookupForm").requestSubmit();
+}
+function openReschedule(appointment){
+  editingAppointment=appointment;$("newDate").value="";$("newTime").innerHTML='<option value="">Selecione uma data primeiro</option>';setMessage("rescheduleMessage","");
+  $("rescheduleModal").classList.add("open");
+}
+function closeReschedule(){$("rescheduleModal").classList.remove("open");editingAppointment=null;}
+async function loadRescheduleSlots(){
+  const date=$("newDate").value,select=$("newTime");
+  if(!date){select.innerHTML='<option value="">Selecione uma data primeiro</option>';return;}
+  if(date<todayISO()){select.innerHTML='<option value="">Escolha uma data futura</option>';return;}
+  const {data,error}=await db.rpc("get_occupied_times",{p_date:date});
+  if(error){select.innerHTML='<option value="">Erro ao consultar horários</option>';return;}
+  const occupied=(data||[]).map(row=>String(row.time_value).slice(0,5));
+  const available=TIMES.filter(t=>!occupied.includes(t)&&!(date===todayISO()&&t<=new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",hour12:false})));
+  select.innerHTML='<option value="">Selecione um horário</option>'+available.map(t=>`<option value="${t}">${t}</option>`).join("");
+}
+async function saveReschedule(){
+  if(!editingAppointment)return;
+  const date=$("newDate").value,time=$("newTime").value;
+  if(!date||!time){setMessage("rescheduleMessage","Escolha uma nova data e horário.","error");return;}
+  const btn=$("saveReschedule");setBusy(btn,true);
+  const {error}=await db.rpc("reschedule_appointment",{p_id:editingAppointment.id,p_full_name:currentLookup.name,p_phone:currentLookup.phone,p_new_date:date,p_new_time:time});
+  setBusy(btn,false,"Salvar alteração");
+  if(error){console.error(error);setMessage("rescheduleMessage",error.code==="23505"?"Esse horário acabou de ser ocupado. Escolha outro.":"Não foi possível alterar o agendamento.","error");await loadRescheduleSlots();return;}
+  closeReschedule();setMessage("lookupMessage","Agendamento alterado com sucesso.","success");$("lookupForm").requestSubmit();
+}
+init();
+</script>
+</body>
+</html>
